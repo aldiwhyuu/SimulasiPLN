@@ -40,8 +40,15 @@ def load_models():
     """Load 5 model XGBoost asli dari folder models/. Di-cache supaya tidak
     reload tiap kali user interaksi dengan widget."""
     models = {}
+    
+    # Ambil folder tempat file app.py ini berada
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+    
+    # Gabungkan base_dir dengan MODEL_DIR agar path-nya absolut dan tepat
+    model_folder = os.path.join(base_dir, MODEL_DIR) if not os.path.isabs(MODEL_DIR) else MODEL_DIR
+
     for sd in SUBDAS_LIST:
-        path = os.path.join(MODEL_DIR, f"xgb_{sd}.json")
+        path = os.path.join(model_folder, f"xgb_{sd}.json")
         m = xgb.XGBRegressor()
         m.load_model(path)
         models[sd] = m
